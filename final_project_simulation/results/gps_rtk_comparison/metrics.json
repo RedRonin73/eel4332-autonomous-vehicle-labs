@@ -1,0 +1,65 @@
+{
+  "comparison": "Identical recording; known spawn pose, no ground-truth estimator input",
+  "scope": "Offline planar position fusion; baseline IMU/odometry EKF and Nav2 unchanged",
+  "motion_source": "wheel_joint_velocity",
+  "controlled_prediction_scale": 1.15,
+  "controlled_case_is_artificial": true,
+  "settings": {
+    "initial_std_m": 0.25,
+    "process_variance_m2_per_s": 0.0025,
+    "process_variance_m2_per_m": 0.04,
+    "fallback_horizontal_std_deg": 1.5e-05,
+    "gps_gate_mahalanobis_squared": 25.0,
+    "max_world_radius_m": 2000.0,
+    "max_interpolation_gap_s": 0.5,
+    "controlled_prediction_scale": 1.15
+  },
+  "metrics": {
+    "unmodified": {
+      "baseline": {
+        "rmse_m": 0.35829457842338996,
+        "final_error_m": 0.42242211457465695,
+        "max_error_m": 0.6307048103730939
+      },
+      "fused": {
+        "rmse_m": 0.4297643877894725,
+        "final_error_m": 0.24095785451496443,
+        "max_error_m": 1.099315431051328
+      },
+      "rtk": {
+        "rmse_m": 0.038182384955814816,
+        "final_error_m": 0.009154152793926755,
+        "max_error_m": 0.24890899761041896
+      },
+      "gps_updates_accepted": 405,
+      "gps_updates_rejected": 0,
+      "rtk_updates_accepted": 404,
+      "rtk_updates_rejected": 1,
+      "scored_samples": 2429,
+      "scored_fraction": 1.0
+    },
+    "controlled_scale_error": {
+      "baseline": {
+        "rmse_m": 4.335134632693484,
+        "final_error_m": 0.24768853943209046,
+        "max_error_m": 8.605674684669284
+      },
+      "fused": {
+        "rmse_m": 0.7229274097720649,
+        "final_error_m": 0.3757219180262259,
+        "max_error_m": 1.8053682445190158
+      },
+      "rtk": {
+        "rmse_m": 0.04678406677476938,
+        "final_error_m": 0.009153578093628927,
+        "max_error_m": 0.29496494391824196
+      },
+      "gps_updates_accepted": 405,
+      "gps_updates_rejected": 0,
+      "rtk_updates_accepted": 405,
+      "rtk_updates_rejected": 0,
+      "scored_samples": 2429,
+      "scored_fraction": 1.0
+    }
+  }
+}
